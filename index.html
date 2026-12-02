@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="web_standard" name="shell-type"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;600&family=Onest:wght@400..700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="cart.css" rel="stylesheet"/>
+  
+  <style>
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Roboto Slab", Georgia, serif !important;
+      font-weight: 400 !important;
+    }
+
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      main > :first-child {
+        margin-top: 0 !important;
+      }
+      main > :last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+    
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* ============ ENHANCED ANIMATIONS ============ */
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes shimmer {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.7;
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Enhanced button styles */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      transform: translateY(0);
+      background-color: #3e271c !important;
+      color: #fff8f0 !important;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      box-shadow: none !important;
+      filter: none !important;
+      text-shadow: none !important;
+    }
+
+    .btn-primary::before {
+      content: none !important;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      transform: translateY(-3px);
+      background-color: #543629 !important;
+      box-shadow: none !important;
+      filter: none !important;
+      text-shadow: none !important;
+    }
+
+    .btn-primary:active {
+      transform: translateY(-1px) scale(0.98);
+      box-shadow: none !important;
+      filter: none !important;
+      text-shadow: none !important;
+    }
+
+    .btn-booking {
+      background-color: #b84d28 !important;
+      color: #fffaf5 !important;
+    }
+
+    .btn-booking:hover,
+    .btn-booking:focus-visible {
+      background-color: #983b1e !important;
+    }
+
+    button,
+    button:hover,
+    button:focus,
+    button:active {
+      box-shadow: none !important;
+      filter: none !important;
+      text-shadow: none !important;
+    }
+
+    /* Menu card hover effect */
+    .menu-card {
+      animation: slideInUp 0.6s ease-out forwards;
+      opacity: 0;
+    }
+
+    .menu-card:nth-child(1) { animation-delay: 0.05s; }
+    .menu-card:nth-child(2) { animation-delay: 0.1s; }
+    .menu-card:nth-child(3) { animation-delay: 0.15s; }
+    .menu-card:nth-child(4) { animation-delay: 0.2s; }
+    .menu-card:nth-child(5) { animation-delay: 0.25s; }
+    .menu-card:nth-child(6) { animation-delay: 0.3s; }
+    .menu-card:nth-child(7) { animation-delay: 0.35s; }
+    .menu-card:nth-child(8) { animation-delay: 0.4s; }
+    .menu-card:nth-child(9) { animation-delay: 0.45s; }
+    .menu-card:nth-child(10) { animation-delay: 0.5s; }
+    .menu-card:nth-child(11) { animation-delay: 0.55s; }
+    .menu-card:nth-child(12) { animation-delay: 0.6s; }
+
+    .menu-card {
+      min-width: 0;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: none;
+    }
+
+    /* ============ MENU: FILTERS & ART CARDS ============ */
+    .menu-filters {
+      scrollbar-width: none;
+      isolation: isolate;
+    }
+    .menu-filters::-webkit-scrollbar {
+      display: none;
+    }
+    .menu-filter {
+      white-space: nowrap;
+      position: relative;
+      z-index: 1;
+      transform: none !important;
+      animation: none !important;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      box-shadow: none !important;
+    }
+    .menu-filter:hover {
+      transform: none !important;
+      z-index: 1;
+      background-color: rgba(36, 24, 17, 0.1);
+      border-color: rgba(36, 24, 17, 0.3);
+      box-shadow: none !important;
+    }
+    .menu-filter.is-active {
+      background: #3e271c !important;
+      color: #F3ECE1 !important;
+      border-color: #3e271c !important;
+      box-shadow: none;
+    }
+    .menu-filter.is-active:hover {
+      background: #543629 !important;
+      border-color: #543629 !important;
+    }
+
+    .menu-card h3 {
+      text-wrap: balance;
+    }
+
+    /* Methodology cards */
+    .method-card {
+      animation: fadeIn 0.6s ease-out forwards;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .method-card:nth-child(1) { animation-delay: 0.1s; }
+    .method-card:nth-child(2) { animation-delay: 0.2s; }
+    .method-card:nth-child(3) { animation-delay: 0.3s; }
+    .method-card:nth-child(4) { animation-delay: 0.4s; }
+
+    .method-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px rgba(36, 24, 17, 0.12);
+    }
+
+    .method-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 0.75rem;
+      background: linear-gradient(135deg, transparent, rgba(177, 80, 43, 0.1));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .method-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Header animation */
+    header {
+      animation: slideInDown 0.5s ease-out;
+    }
+
+    header nav a,
+    header .header-brand,
+    header .header-actions {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Navigation link animations */
+    nav a {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #3e271c;
+      transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Social icons animation */
+    .social-icon {
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .social-icon:nth-child(2):hover {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .social-icon:nth-child(3):hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    /* Form input animations */
+    input, select {
+      transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      transform: scale(1.02);
+    }
+
+    /* Toast notification animation */
+    .toast-enter {
+      animation: slideInUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .toast-exit {
+      animation: slideInUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) reverse;
+    }
+
+    /* Section reveal */
+    section {
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    /* Hero image animation */
+    .hero-image {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* Pulse badge */
+    .pulse-dot {
+      animation: shimmer 2s ease-in-out infinite;
+    }
+
+    /* Button ripple effect */
+    /* Smooth scroll behavior */
+    html {
+      scroll-behavior: smooth;
+      scroll-behavior: smooth;
+    }
+
+    /* Link hover glow */
+    a {
+      transition: all 0.3s ease;
+    }
+
+    /* Stagger animation for list items */
+    .stagger-item {
+      animation: slideInUp 0.5s ease-out forwards;
+      opacity: 0;
+    }
+
+    .stagger-item:nth-child(1) { animation-delay: 0.1s; }
+    .stagger-item:nth-child(2) { animation-delay: 0.2s; }
+    .stagger-item:nth-child(3) { animation-delay: 0.3s; }
+    .stagger-item:nth-child(4) { animation-delay: 0.4s; }
+    .stagger-item:nth-child(5) { animation-delay: 0.5s; }
+
+    /* Loading state */
+    .loading {
+      animation: rotate 1s linear infinite;
+    }
+
+    /* Reduced motion support */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ============ MOTION LAYER ============ */
+
+    /* --- Scroll reveal --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px) scale(0.985);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0s);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* --- Tilt on menu cards --- */
+    .menu-card .tilt-inner {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    /* --- Counters --- */
+    .counter-value {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* --- Button shine sweep --- */
+    .btn-primary {
+      position: relative;
+    }
+    .btn-primary .shine {
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent, rgba(255,248,240,0.35), transparent);
+      transform: skewX(-20deg);
+      pointer-events: none;
+    }
+    .btn-primary:hover .shine {
+      animation: shine-sweep 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes shine-sweep {
+      to { left: 135%; }
+    }
+
+    /* --- Scroll progress bar --- */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #B1502B, #543629);
+      border-radius: 0 2px 2px 0;
+      transition: width 0.1s linear;
+    }
+  </style>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config={
+      "darkMode":"class",
+      "theme":{
+        "extend":{
+          "colors":{
+            /* 60% — основной: тёплый молочно-бежевый */
+            "surface":"#F3ECE1",
+            "surface-bright":"#F3ECE1",
+            "surface-dim":"#F3ECE1",
+            "surface-variant":"#F3ECE1",
+            "surface-container":"#F3ECE1",
+            "surface-container-low":"#F3ECE1",
+            "surface-container-lowest":"#F3ECE1",
+            "surface-container-high":"#F3ECE1",
+            "surface-container-highest":"#F3ECE1",
+            "background":"#F3ECE1",
+            "inverse-on-surface":"#F3ECE1",
+            "inverse-primary":"#F3ECE1",
+            "primary-fixed":"#F3ECE1",
+            "primary-fixed-dim":"#F3ECE1",
+            "error-container":"#F3ECE1",
+            "on-error-container":"#241811",
+            /* 30% — фон и глубина: эспрессо */
+            "primary":"#241811",
+            "on-primary":"#F3ECE1",
+            "on-background":"#241811",
+            "on-surface":"#241811",
+            "on-surface-variant":"#241811",
+            "outline":"#241811",
+            "outline-variant":"#241811",
+            "surface-tint":"#241811",
+            "inverse-surface":"#241811",
+            "primary-container":"#241811",
+            "on-primary-container":"#F3ECE1",
+            "on-primary-fixed":"#241811",
+            "on-primary-fixed-variant":"#241811",
+            "tertiary":"#241811",
+            "tertiary-container":"#241811",
+            "on-tertiary":"#F3ECE1",
+            "on-tertiary-container":"#F3ECE1",
+            "on-tertiary-fixed":"#F3ECE1",
+            "on-tertiary-fixed-variant":"#241811",
+            /* 10% — акцент и кнопки: терракот */
+            "secondary":"#3e271c",
+            "on-secondary":"#F3ECE1",
+            "secondary-container":"#3e271c",
+            "on-secondary-container":"#F3ECE1",
+            "secondary-fixed":"#3e271c",
+            "secondary-fixed-dim":"#3e271c",
+            "on-secondary-fixed":"#F3ECE1",
+            "on-secondary-fixed-variant":"#F3ECE1",
+            "tertiary-fixed":"#B1502B",
+            "tertiary-fixed-dim":"#B1502B",
+            "error":"#B1502B",
+            "on-error":"#F3ECE1"
+          },
+          "borderRadius":{
+            "DEFAULT":"0.125rem",
+            "lg":"0.25rem",
+            "xl":"0.5rem",
+            "full":"0.75rem"
+          },
+          "spacing":{
+            "gutter":"1.5rem",
+            "space-md":"1rem",
+            "margin-mobile":"1.25rem",
+            "space-xl":"2.5rem",
+            "space-sm":"0.5rem",
+            "space-lg":"1.5rem",
+            "margin":"3rem",
+            "space-xs":"0.25rem",
+            "gutter-mobile":"1rem"
+          },
+          "fontFamily":{
+            "headline-sm":["Roboto Slab","Georgia","serif"],
+            "label-md":["Onest","sans-serif"],
+            "label-sm":["Onest","sans-serif"],
+            "title-lg":["Onest","sans-serif"],
+            "title-md":["Onest","sans-serif"],
+            "body-md":["Onest","sans-serif"],
+            "headline-md":["Roboto Slab","Georgia","serif"],
+            "body-lg":["Onest","sans-serif"],
+            "headline-lg-mobile":["Roboto Slab","Georgia","serif"],
+            "headline-lg":["Roboto Slab","Georgia","serif"],
+            "display":["Roboto Slab","Georgia","serif"],
+            "display-mobile":["Roboto Slab","Georgia","serif"],
+            "body-sm":["Onest","sans-serif"]
+          },
+          "fontSize":{
+            "headline-sm":["22px",{"lineHeight":"28px","fontWeight":"500"}],
+            "label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.06em","fontWeight":"600"}],
+            "label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.08em","fontWeight":"600"}],
+            "title-lg":["18px",{"lineHeight":"26px","letterSpacing":"-0.005em","fontWeight":"600"}],
+            "title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],
+            "body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],
+            "headline-md":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"500"}],
+            "body-lg":["17px",{"lineHeight":"26px","fontWeight":"400"}],
+            "headline-lg-mobile":["28px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"400"}],
+            "headline-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.015em","fontWeight":"400"}],
+            "display":["56px",{"lineHeight":"64px","letterSpacing":"-0.02em","fontWeight":"400"}],
+            "display-mobile":["38px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"400"}],
+            "body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased">
+
+<div id="scroll-progress"></div>
+
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-primary/15">
+  <div class="h-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-3 sm:gap-6">
+    <div class="flex items-center gap-8 min-w-0">
+      <a class="header-brand flex flex-col group cursor-pointer" onclick="smoothScroll('main')">
+        <span class="font-headline-sm text-headline-sm uppercase text-primary leading-none group-hover:text-secondary transition-colors">KULTURA</span>
+        <span class="font-label-sm text-label-sm uppercase text-outline mt-1 leading-none">specialty coffee & bakery</span>
+      </a>
+      <nav class="hidden xl:flex items-center gap-7 pt-0.5" data-active-classes="text-primary font-semibold border-b border-secondary">
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1 cursor-pointer" onclick="smoothScroll('menu-section')">Меню</a>
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1 cursor-pointer" onclick="smoothScroll('method-section')">О нас</a>
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1 cursor-pointer" onclick="smoothScroll('method-section')">Зерно и обжарка</a>
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1 cursor-pointer" onclick="smoothScroll('booking-section')">Пространство</a>
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1 cursor-pointer" onclick="showContactInfo()">Контакты</a>
+      </nav>
+    </div>
+    <div class="header-actions flex items-center gap-3 sm:gap-5">
+      <a class="hidden md:flex xl:hidden flex-col text-right group hover:text-secondary transition-colors cursor-pointer" onclick="callPhone()">
+        <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Прямой номер</span>
+        <span class="font-title-md text-title-md text-primary group-hover:text-secondary transition-colors">+7 (999) 000-24-12</span>
+      </a>
+      <button type="button" class="relative p-2 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center cursor-pointer" onclick="showCart()" aria-label="Корзина" id="cart-button">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">local_mall</span>
+        <span class="cart-badge" id="cart-count" hidden></span>
+      </button>
+      <button class="hidden sm:inline-flex items-center justify-center bg-secondary text-on-secondary font-label-md text-label-md tracking-wider uppercase px-5 py-3 rounded-DEFAULT hover:brightness-110 transition-all shadow-[0_2px_12px_rgba(36,24,17,0.12)] btn-primary btn-booking" onclick="smoothScroll('booking-section')">
+        <span class="shine"></span>
+        Забронировать стол
+      </button>
+      <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 cursor-pointer hover:bg-secondary transition-all" onclick="showProfile()">
+        <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="w-full pt-20 bg-background" id="main">
+  <div class="flex flex-col w-full">
+
+    <!-- HERO SECTION -->
+    <section class="relative w-full -mt-20 min-h-[110vh] flex flex-col justify-between overflow-hidden bg-primary text-on-primary">
+      <div class="absolute inset-0 z-0">
+        <img alt="Чашка спешелти кофе с латте-артом в тёплой атмосфере кофейни" class="w-full h-full object-cover object-center scale-105 transform hero-image" src="coffee-hero.png" fetchpriority="high"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-primary/20"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/60 via-transparent to-primary/10"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-6 lg:px-12 pt-36 lg:pt-44 pb-16 flex-1 flex flex-col justify-center stagger-item reveal">
+        <div class="max-w-3xl">
+          <h1 class="font-display text-display text-surface-bright tracking-tight font-light leading-[1.12] mb-6">
+            Искусство чистого вкуса и свежей обжарки
+          </h1>
+          
+          <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+            <button class="inline-flex items-center justify-center gap-3 bg-secondary text-on-secondary px-8 py-4 rounded-DEFAULT font-label-md text-label-md uppercase tracking-wider shadow-lg hover:brightness-110 transition-all btn-primary relative overflow-hidden" onclick="smoothScroll('menu-section')">
+              <span class="shine"></span>
+              <span>Смотреть меню</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+            </button>
+            <button class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-DEFAULT font-label-md text-label-md uppercase tracking-wider bg-on-primary/10 hover:bg-on-primary/20 backdrop-blur-md text-surface-bright shadow-sm transition-all btn-primary btn-booking" onclick="smoothScroll('booking-section')">
+              <span class="material-symbols-outlined text-[18px]">event_seat</span>
+              <span>Заказать столик</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Metrics Strip -->
+      <div class="relative z-10 w-full bg-primary/85 backdrop-blur-md shadow-md py-6">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-12">
+            <div class="flex items-center gap-4 stagger-item reveal" style="--reveal-delay: 0.1s">
+              <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center text-on-primary/80 shrink-0">
+                <span class="material-symbols-outlined text-[20px]">verified</span>
+              </div>
+              <div>
+                <p class="font-title-md text-title-md text-surface-bright">100% арабика спешелти</p>
+                <p class="font-body-sm text-body-sm text-on-primary/75">Q-грейдинг 86+ баллов</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 stagger-item reveal" style="--reveal-delay: 0.2s">
+              <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center text-on-primary/80 shrink-0">
+                <span class="material-symbols-outlined text-[20px]">local_fire_department</span>
+              </div>
+              <div>
+                <p class="font-title-md text-title-md text-surface-bright">Свежая обжарка</p>
+                <p class="font-body-sm text-body-sm text-on-primary/75">Каждую неделю на Giesen W15</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 stagger-item reveal" style="--reveal-delay: 0.3s">
+              <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center text-on-primary/80 shrink-0">
+                <span class="material-symbols-outlined text-[20px]">bakery_dining</span>
+              </div>
+              <div>
+                <p class="font-title-md text-title-md text-surface-bright">Авторские десерты</p>
+                <p class="font-body-sm text-body-sm text-on-primary/75">Без сахара и на чистой закваске</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="w-full py-24 bg-surface" id="menu-section">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <span class="font-label-sm text-label-sm uppercase tracking-[0.2em] text-secondary font-semibold">Меню / Kultura</span>
+            <h2 class="font-headline-lg text-headline-lg text-primary tracking-tight mt-2">Наш выбор</h2>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+            Кофе, чай, выпечка и завтраки — всё, что хочется в течение дня.
+          </p>
+        </div>
+
+        <div class="menu-filters flex items-center gap-2 overflow-x-auto pb-2 mb-10 -mx-1 px-1" role="tablist" aria-label="Категории меню">
+          <button type="button" class="menu-filter is-active px-5 py-2.5 rounded-full border border-primary/20 bg-primary/[0.04] text-primary font-label-md text-label-md uppercase tracking-wider" data-filter="all" aria-pressed="true" onclick="filterMenu('all', this)">Всё</button>
+          <button type="button" class="menu-filter px-5 py-2.5 rounded-full border border-primary/20 bg-primary/[0.04] text-primary font-label-md text-label-md uppercase tracking-wider" data-filter="coffee" aria-pressed="false" onclick="filterMenu('coffee', this)">Кофе</button>
+          <button type="button" class="menu-filter px-5 py-2.5 rounded-full border border-primary/20 bg-primary/[0.04] text-primary font-label-md text-label-md uppercase tracking-wider" data-filter="drinks" aria-pressed="false" onclick="filterMenu('drinks', this)">Напитки</button>
+          <button type="button" class="menu-filter px-5 py-2.5 rounded-full border border-primary/20 bg-primary/[0.04] text-primary font-label-md text-label-md uppercase tracking-wider" data-filter="bakery" aria-pressed="false" onclick="filterMenu('bakery', this)">Выпечка</button>
+          <button type="button" class="menu-filter px-5 py-2.5 rounded-full border border-primary/20 bg-primary/[0.04] text-primary font-label-md text-label-md uppercase tracking-wider" data-filter="breakfast" aria-pressed="false" onclick="filterMenu('breakfast', this)">Завтраки</button>
+          <button type="button" class="menu-filter px-5 py-2.5 rounded-full border border-primary/20 bg-primary/[0.04] text-primary font-label-md text-label-md uppercase tracking-wider" data-filter="dessert" aria-pressed="false" onclick="filterMenu('dessert', this)">Десерты</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="menu-grid">
+          <!-- Item 1 -->
+          <article class="menu-card group flex flex-col bg-primary/[0.035] rounded-xl p-4 shadow-sm hover:shadow-xl transition-all duration-300" data-category="coffee">
+            <div class="relative w-full h-44 rounded-lg overflow-hidden bg-primary/[0.06] mb-5">
+              <img alt="Фильтр V60 — Эфиопия Иргачеффе" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/menu/ethiopia.jpg" loading="lazy"/>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-primary/80 backdrop-blur-sm text-on-primary font-label-sm text-label-sm uppercase tracking-wider">Фильтр</span>
+            </div>
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <h3 class="font-headline-sm text-headline-sm text-primary leading-tight">Эфиопия Иргачеффе</h3>
+              <span class="font-title-md text-title-md text-secondary font-semibold shrink-0">280 ₽</span>
+            </div>
+            <button type="button" class="mt-auto w-full flex items-center justify-center gap-2 bg-secondary text-on-secondary py-3 rounded-DEFAULT font-label-md text-label-md uppercase tracking-wider hover:brightness-110 transition-colors btn-primary" onclick="handleQuickOrder('Эфиопия Иргачеффе', 280)">
+              <span>В заказ</span>
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="menu-card group flex flex-col bg-primary/[0.035] rounded-xl p-4 shadow-sm hover:shadow-xl transition-all duration-300" data-category="coffee">
+            <div class="relative w-full h-44 rounded-lg overflow-hidden bg-primary/[0.06] mb-5">
+              <img alt="Авторский раф с кедровыми орехами" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/menu/raf.jpg" loading="lazy"/>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-secondary text-on-secondary font-label-sm text-label-sm uppercase tracking-wider">Хит</span>
+            </div>
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <h3 class="font-headline-sm text-headline-sm text-primary leading-tight">Раф «Карамель и Кедр»</h3>
+              <span class="font-title-md text-title-md text-secondary font-semibold shrink-0">360 ₽</span>
+            </div>
+            <button type="button" class="mt-auto w-full flex items-center justify-center gap-2 bg-secondary text-on-secondary py-3 rounded-DEFAULT font-label-md text-label-md uppercase tracking-wider hover:brightness-110 transition-colors btn-primary" onclick="handleQuickOrder('Раф Карамель и Кедр', 360)">
+              <span>В заказ</span>
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </article>
+
+          <!-- Item 3 -->
+          <article class="menu-card group flex flex-col bg-primary/[0.035] rounded-xl p-4 shadow-sm hover:shadow-xl transition-all duration-300" data-category="coffee">
+            <div class="relative w-full h-44 rounded-lg overflow-hidden bg-primary/[0.06] mb-5">
+              <img alt="Флэт уайт с растительным молоком" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/menu/flat-white.jpg" loading="lazy"/>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-primary/[0.09] text-on-surface font-label-sm text-label-sm uppercase tracking-wider">Без лактозы</span>
+            </div>
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <h3 class="font-headline-sm text-headline-sm text-primary leading-tight">Флэт Уайт Кокос</h3>
+              <span class="font-title-md text-title-md text-secondary font-semibold shrink-0">320 ₽</span>
+            </div>
+            <button type="button" class="mt-auto w-full flex items-center justify-center gap-2 bg-secondary text-on-secondary py-3 rounded-DEFAULT font-label-md text-label-md uppercase tracking-wider hover:brightness-110 transition-colors btn-primary" onclick="handleQuickOrder('Флэт Уайт Кокос', 320)">
+              <span>В заказ</span>
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </article>
+
+          <!-- Item 4 -->
+          <article class="menu-card group flex flex-col bg-primary/[0.035] rounded-xl p-4 shadow-sm hover:shadow-xl transition-all duration-300" data-category="drinks">
+            <div class="relative w-full h-44 rounded-lg overflow-hidden bg-primary/[0.06] mb-5"><img alt="Матча латте" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/menu/matcha.jpg" loading="lazy"/><span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded bg-primary/80 backdrop-blur-sm text-on-primary font-label-sm text-label-sm uppercase tracking-wider">Чай</span><span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded bg-secondary text-on-secondary font-label-sm text-label-sm uppercase tracking-wider">Новинка</span></div>
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <h3 class="font-headline-sm text-headline-sm text-primary leading-tight">Матча Латте</h3>
+              <span class="font-title-md text-title-md text-secondary font-semibold shrink-0">350 ₽</span>
+            </div>
+            <button type="button" class="mt-auto w-full flex items-center justify-center gap-2 bg-secondary text-on-secondary py-3 rounded-DEFAULT font-label-md text-label-md uppercase tracking-wider hover:brightness-110 transition-colors btn-primary" onclick="handleQuickOrder('Матча Латте', 350)">
+              <span>В заказ</span>
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </article>
+
+          <!-- Item 5 -->
+          <article class="menu-card group flex flex-col bg-primary/[0.035] rounded-xl p-4 shadow-sm hover:shadow-xl transition-all duration-300" data-category="drinks">
+            <div class="relative w-full h-44 rounded-lg overflow-hidden bg-primary/[0.06] mb-5"><img alt="Домашний лимонад" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/menu/lemonade.jpg" loading="lazy"/><span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded bg-primary/80 backdrop-blur-sm text-on-primary font-label-sm text-label-sm uppercase tracking-wider">Лимонад</span></div>
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <h3 class="font-headline-sm text-headline-sm text-primary leading-tight">Домашний лимонад</h3>
+              <span class="font-title-md text-title-md text-secondary font-semibold shrink-0">280 ₽</span>
+            </div>
+            <button type="button" class="mt-auto w-full flex items-center justify-center gap-2 bg-secondary text-on-secondary py-3 rounded-DEFAULT font-label-md text-label-md uppercase tracking-wider hover:brightness-110 transition-colors btn-primary" onclick="handleQuickOrder('Домашний лимонад', 280)">
+              <span>В заказ</span>
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </article>
+
+          <!-- Item 6 -->
+          <article class="menu-card group flex flex-col bg-primary/[0.035] rounded-xl p-4 shadow-sm hover:shadow-xl transition-all duration-300" data-category="drinks">
+            <div class="relative w-full h-44 rounded-lg overflow-hidden bg-primary/[0.06] mb-5"><img alt="Узбекский чай" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/menu/tea.jpg" loading="lazy"/><span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded bg-primary/80 backdrop-blur-sm text-on-primary font-label-sm text-label-sm uppercase tracking-wider">Чай</span></div>
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <h3 class="font-headline-sm text-headline-sm text-primary leading-tight">Узбекский чай</h3>
+              <span class="font-title-md text-title-md text-secondary font-semibold shrink-0">260 ₽</span>
+            </div>
+            <button type="button" class="mt-auto w-full flex items-center justify-center gap-2 bg-secondary text-on-secondary py-3 rounded-DEFAULT font-label-md text-label-md uppercase tracking-wider hover:brightness-110 transition-colors btn-primary" onclick="handleQuickOrder('Узбекский чай', 260)">
+              <span>В заказ</span>
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </article>
+
+          <!-- Item 7 -->
+          <article class="menu-card group flex flex-col bg-primary/[0.035] rounded-xl p-4 shadow-sm hover:shadow-xl transition-all duration-300" data-category="bakery">
+            <div class="relative w-full h-44 rounded-lg overflow-hidden bg-primary/[0.06] mb-5">
+              <img alt="Миндальный круассан" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/menu/croissant.jpg" loading="lazy"/>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-primary/80 backdrop-blur-sm text-on-primary font-label-sm text-label-sm uppercase tracking-wider">Выпечка</span>
+            </div>
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <h3 class="font-headline-sm text-headline-sm text-primary leading-tight">Миндальный круассан</h3>
+              <span class="font-title-md text-title-md text-secondary font-semibold shrink-0">290 ₽</span>
+            </div>
+            <button type="button" class="mt-auto w-full flex items-center justify-center gap-2 bg-secondary text-on-secondary py-3 rounded-DEFAULT font-label-md text-label-md uppercase tracking-wider hover:brightness-110 transition-colors btn-primary" onclick="handleQuickOrder('Миндальный круассан', 290)">
+              <span>В заказ</span>
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </article>
+
+          <!-- Item 8 -->
+          <article class="menu-card group flex flex-col bg-primary/[0.035] rounded-xl p-4 shadow-sm hover:shadow-xl transition-all duration-300" data-category="bakery">
+            <div class="relative w-full h-44 rounded-lg overflow-hidden bg-primary/[0.06] mb-5"><img alt="Коричный ролл" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/menu/cinnamon-roll.jpg" loading="lazy"/><span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded bg-primary/80 backdrop-blur-sm text-on-primary font-label-sm text-label-sm uppercase tracking-wider">Выпечка</span></div>
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <h3 class="font-headline-sm text-headline-sm text-primary leading-tight">Коричный ролл</h3>
+              <span class="font-title-md text-title-md text-secondary font-semibold shrink-0">310 ₽</span>
+            </div>
+            <button type="button" class="mt-auto w-full flex items-center justify-center gap-2 bg-secondary text-on-secondary py-3 rounded-DEFAULT font-label-md text-label-md uppercase tracking-wider hover:brightness-110 transition-colors btn-primary" onclick="handleQuickOrder('Коричный ролл', 310)">
+              <span>В заказ</span>
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </article>
+
+          <!-- Item 9 -->
+          <article class="menu-card group flex flex-col bg-primary/[0.035] rounded-xl p-4 shadow-sm hover:shadow-xl transition-all duration-300" data-category="breakfast">
+            <div class="relative w-full h-44 rounded-lg overflow-hidden bg-primary/[0.06] mb-5"><img alt="Сырники с ягодами" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/menu/syrniki.jpg" loading="lazy"/><span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded bg-primary/80 backdrop-blur-sm text-on-primary font-label-sm text-label-sm uppercase tracking-wider">Завтраки</span></div>
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <h3 class="font-headline-sm text-headline-sm text-primary leading-tight">Сырники с ягодами</h3>
+              <span class="font-title-md text-title-md text-secondary font-semibold shrink-0">390 ₽</span>
+            </div>
+            <button type="button" class="mt-auto w-full flex items-center justify-center gap-2 bg-secondary text-on-secondary py-3 rounded-DEFAULT font-label-md text-label-md uppercase tracking-wider hover:brightness-110 transition-colors btn-primary" onclick="handleQuickOrder('Сырники с ягодами', 390)">
+              <span>В заказ</span>
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </article>
+
+          <!-- Item 10 -->
+          <article class="menu-card group flex flex-col bg-primary/[0.035] rounded-xl p-4 shadow-sm hover:shadow-xl transition-all duration-300" data-category="breakfast">
+            <div class="relative w-full h-44 rounded-lg overflow-hidden bg-primary/[0.06] mb-5"><img alt="Тост с авокадо" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/menu/avocado-toast.jpg" loading="lazy"/><span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded bg-primary/80 backdrop-blur-sm text-on-primary font-label-sm text-label-sm uppercase tracking-wider">Завтраки</span></div>
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <h3 class="font-headline-sm text-headline-sm text-primary leading-tight">Тост с авокадо</h3>
+              <span class="font-title-md text-title-md text-secondary font-semibold shrink-0">420 ₽</span>
+            </div>
+            <button type="button" class="mt-auto w-full flex items-center justify-center gap-2 bg-secondary text-on-secondary py-3 rounded-DEFAULT font-label-md text-label-md uppercase tracking-wider hover:brightness-110 transition-colors btn-primary" onclick="handleQuickOrder('Тост с авокадо', 420)">
+              <span>В заказ</span>
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </article>
+
+          <!-- Item 11 -->
+          <article class="menu-card group flex flex-col bg-primary/[0.035] rounded-xl p-4 shadow-sm hover:shadow-xl transition-all duration-300" data-category="dessert">
+            <div class="relative w-full h-44 rounded-lg overflow-hidden bg-primary/[0.06] mb-5"><img alt="Чизкейк с облепихой" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/menu/cheesecake.jpg" loading="lazy"/><span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded bg-primary/80 backdrop-blur-sm text-on-primary font-label-sm text-label-sm uppercase tracking-wider">Десерты</span><span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded bg-secondary text-on-secondary font-label-sm text-label-sm uppercase tracking-wider">Новинка</span></div>
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <h3 class="font-headline-sm text-headline-sm text-primary leading-tight">Чизкейк «Облепиха»</h3>
+              <span class="font-title-md text-title-md text-secondary font-semibold shrink-0">340 ₽</span>
+            </div>
+            <button type="button" class="mt-auto w-full flex items-center justify-center gap-2 bg-secondary text-on-secondary py-3 rounded-DEFAULT font-label-md text-label-md uppercase tracking-wider hover:brightness-110 transition-colors btn-primary" onclick="handleQuickOrder('Чизкейк Облепиха', 340)">
+              <span>В заказ</span>
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </article>
+
+          <!-- Item 12 -->
+          <article class="menu-card group flex flex-col bg-primary/[0.035] rounded-xl p-4 shadow-sm hover:shadow-xl transition-all duration-300" data-category="dessert">
+            <div class="relative w-full h-44 rounded-lg overflow-hidden bg-primary/[0.06] mb-5"><img alt="Медовик" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/menu/medovik.jpg" loading="lazy"/><span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded bg-primary/80 backdrop-blur-sm text-on-primary font-label-sm text-label-sm uppercase tracking-wider">Десерты</span></div>
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <h3 class="font-headline-sm text-headline-sm text-primary leading-tight">Медовик</h3>
+              <span class="font-title-md text-title-md text-secondary font-semibold shrink-0">320 ₽</span>
+            </div>
+            <button type="button" class="mt-auto w-full flex items-center justify-center gap-2 bg-secondary text-on-secondary py-3 rounded-DEFAULT font-label-md text-label-md uppercase tracking-wider hover:brightness-110 transition-colors btn-primary" onclick="handleQuickOrder('Медовик', 320)">
+              <span>В заказ</span>
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </article>
+        </div>
+
+        <p class="text-center font-body-sm text-body-sm text-on-surface-variant mt-10">
+          Не нашли нужное? Спросите бариста — подскажем и подготовим.
+        </p>
+      </div>
+    </section>
+
+    <!-- METHODOLOGY SECTION -->
+    <section class="w-full py-24 bg-primary/[0.03]" id="method-section">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <div class="max-w-2xl mb-16 reveal">
+          <span class="font-label-sm text-label-sm uppercase tracking-[0.2em] text-secondary font-semibold">Философия ремесла</span>
+          <h2 class="font-headline-lg text-headline-lg text-primary tracking-tight mt-2">Наш подход и стандарты</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-4">
+            Мы смотрим на кофе как на строгую науку и бережное искусство: от ботанических высот происхождения до температуры заваривания с точностью до градуса.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Card 01 -->
+          <div class="bg-primary/[0.035] p-8 lg:p-10 rounded-xl shadow-sm method-card relative overflow-hidden flex flex-col justify-between reveal" style="--reveal-delay: 0s">
+            <div class="flex items-start justify-between gap-4 mb-8">
+              <span class="font-headline-lg text-headline-lg text-secondary/30 font-light select-none">01</span>
+              <span class="material-symbols-outlined text-secondary text-[28px]">public</span>
+            </div>
+            <div>
+              <h3 class="font-headline-md text-headline-md text-primary mb-3">Прямой импорт зерен</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                Работаем напрямую с микрофермами Колумбии, Эфиопии и Кении. Выбираем только спелые ягоды ручного сбора с прозрачной историей терруара и справедливой оплатой фермерам.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 flex items-center gap-3 text-secondary font-label-sm text-label-sm uppercase tracking-wider">
+              <span>Direct Trade</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              <span>Single Origin</span>
+            </div>
+          </div>
+
+          <!-- Card 02 -->
+          <div class="bg-primary/[0.035] p-8 lg:p-10 rounded-xl shadow-sm method-card relative overflow-hidden flex flex-col justify-between reveal" style="--reveal-delay: 0.1s">
+            <div class="flex items-start justify-between gap-4 mb-8">
+              <span class="font-headline-lg text-headline-lg text-secondary/30 font-light select-none">02</span>
+              <span class="material-symbols-outlined text-secondary text-[28px]">nest_heat_link_gen_3</span>
+            </div>
+            <div>
+              <h3 class="font-headline-md text-headline-md text-primary mb-3">Бережная обжарка</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                Подбираем индивидуальный профиль обжарки на чугунном ростере Giesen W15. Раскрываем природный энзимный букет лота, сохраняя чистоту и естественную сладость зерна.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 flex items-center gap-3 text-secondary font-label-sm text-label-sm uppercase tracking-wider">
+              <span>RoR Control</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              <span>Micro Batch</span>
+            </div>
+          </div>
+
+          <!-- Card 03 -->
+          <div class="bg-primary/[0.035] p-8 lg:p-10 rounded-xl shadow-sm method-card relative overflow-hidden flex flex-col justify-between reveal" style="--reveal-delay: 0.2s">
+            <div class="flex items-start justify-between gap-4 mb-8">
+              <span class="font-headline-lg text-headline-lg text-secondary/30 font-light select-none">03</span>
+              <span class="material-symbols-outlined text-secondary text-[28px]">water_drop</span>
+            </div>
+            <div>
+              <h3 class="font-headline-md text-headline-md text-primary mb-3">Подготовка воды и калибровка</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                Многоступенчатая минерализация обратного осмоса с контролем TDS 80–90 ppm. Каждое утро шеф-бариста калибрует помол и настраивает рецепты под текущее атмосферное давление.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 flex items-center gap-3 text-secondary font-label-sm text-label-sm uppercase tracking-wider">
+              <span>SCA Water Spec</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              <span>Daily Dial-in</span>
+            </div>
+          </div>
+
+          <!-- Card 04 -->
+          <div class="bg-primary/[0.035] p-8 lg:p-10 rounded-xl shadow-sm method-card relative overflow-hidden flex flex-col justify-between reveal" style="--reveal-delay: 0.3s">
+            <div class="flex items-start justify-between gap-4 mb-8">
+              <span class="font-headline-lg text-headline-lg text-secondary/30 font-light select-none">04</span>
+              <span class="material-symbols-outlined text-secondary text-[28px]">chair</span>
+            </div>
+            <div>
+              <h3 class="font-headline-md text-headline-md text-primary mb-3">Гостеприимство и атмосфера</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                Уютное пространство для спокойной работы с ноутбуком, тёплых встреч с близкими и неспешных пауз. Натуральное дерево, тёплый свет и приятный виниловый саундтрек.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 flex items-center gap-3 text-secondary font-label-sm text-label-sm uppercase tracking-wider">
+              <span>Slow Living</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              <span>Acoustic Ambient</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING SECTION -->
+    <section class="w-full py-24 bg-surface relative overflow-hidden" id="booking-section">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Info Column -->
+          <div class="lg:col-span-6 flex flex-col">
+            <span class="font-label-sm text-label-sm uppercase tracking-[0.2em] text-secondary font-semibold reveal">Ждём вас в гости</span>
+            <h2 class="font-headline-lg text-headline-lg text-primary tracking-tight mt-2 mb-6 reveal" style="--reveal-delay: 0.1s">
+              Забронируйте столик для важного момента
+            </h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant mb-10 leading-relaxed reveal" style="--reveal-delay: 0.2s">
+              Будь то утренняя чашка фильтра перед встречей или неторопливый воскресный бранч с друзьями — мы подготовим ваш любимый уголок у окна.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+              <div class="bg-primary/[0.05] p-6 rounded-lg stagger-item hover:shadow-md transition-all reveal" style="--reveal-delay: 0.1s">
+                <div class="flex items-center gap-3 text-primary mb-3">
+                  <span class="material-symbols-outlined text-secondary">schedule</span>
+                  <span class="font-title-md text-title-md">График работы</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface"><span class="text-on-surface-variant">Пн — Пт:</span> 07:30 — 22:00</p>
+                <p class="font-body-sm text-body-sm text-on-surface mt-1"><span class="text-on-surface-variant">Сб — Вс:</span> 08:30 — 23:00</p>
+              </div>
+              <div class="bg-primary/[0.05] p-6 rounded-lg stagger-item hover:shadow-md transition-all reveal" style="--reveal-delay: 0.2s">
+                <div class="flex items-center gap-3 text-primary mb-3">
+                  <span class="material-symbols-outlined text-secondary">pin_drop</span>
+                  <span class="font-title-md text-title-md">Локация</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface font-medium cursor-pointer hover:text-secondary transition-colors" onclick="openMap()">ул. Большая Покровская, 14</p>
+                <p class="font-body-sm text-body-sm text-outline mt-1">Центральный исторический квартал</p>
+              </div>
+            </div>
+
+            <div class="w-full h-44 rounded-xl overflow-hidden shadow-sm bg-cover bg-center cursor-pointer hover:shadow-lg transition-shadow" onclick="openMap()" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAEfdskUSeLemNHVTmmL9MXC8eo5fBW2bB_haeubIoQuOrr8TbpCAtmBeLyKZ6AljxbVhhC7GH3I1oouCjhx22Jpe7Ff88IwY6t6QC0hg_h0-jpcBK7vL7iOfp4L19dJmVEQn4UOgRgKZIoZw9syNgTNxgjHmh_AXG0M8c2TVBwPPHrd03HNaOWMzXK3Dbxs_V_hKkjqgOS09FW8GHjOb1Wgdu4V0diIQJ13skkhUs')">
+              <div class="w-full h-full bg-primary/20 backdrop-blur-[2px] p-4 flex items-end">
+                <div class="bg-on-primary/90 backdrop-blur-md px-3.5 py-2 rounded-DEFAULT flex items-center gap-2 text-primary font-label-sm text-label-sm">
+                  <span class="material-symbols-outlined text-[16px] text-secondary">navigation</span>
+                  <span>5 минут от станции метро</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Booking Form -->
+          <div class="lg:col-span-6 reveal" style="--reveal-delay: 0.15s">
+            <div class="bg-primary/[0.035] p-8 sm:p-10 rounded-2xl shadow-xl">
+              <div class="flex items-center justify-between mb-8 pb-4">
+                <div>
+                  <h3 class="font-headline-sm text-headline-sm text-primary">Онлайн бронирование</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Заявка на столик и предзаказ по электронной почте</p>
+                </div>
+                <span class="material-symbols-outlined text-secondary text-[32px]">coffee_maker</span>
+              </div>
+
+              <form class="space-y-5" id="bookingForm" onsubmit="event.preventDefault(); submitBooking();">
+                <!-- Guest Count -->
+                <div>
+                  <label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-2">Количество персон</label>
+                  <div class="grid grid-cols-4 gap-2">
+                    <button class="guest-btn py-2.5 rounded-DEFAULT bg-primary/[0.05] text-on-surface font-title-md text-title-md hover:bg-primary/[0.07] transition-all btn-primary" onclick="selectGuests(1, event)" type="button">1</button>
+                    <button class="guest-btn py-2.5 rounded-DEFAULT bg-primary text-on-primary font-title-md text-title-md transition-all btn-primary" onclick="selectGuests(2, event)" type="button">2</button>
+                    <button class="guest-btn py-2.5 rounded-DEFAULT bg-primary/[0.05] text-on-surface font-title-md text-title-md hover:bg-primary/[0.07] transition-all btn-primary" onclick="selectGuests(3, event)" type="button">3-4</button>
+                    <button class="guest-btn py-2.5 rounded-DEFAULT bg-primary/[0.05] text-on-surface font-title-md text-title-md hover:bg-primary/[0.07] transition-all btn-primary" onclick="selectGuests(5, event)" type="button">5+</button>
+                  </div>
+                </div>
+
+                <!-- Date and Time -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-2">Дата визита</label>
+                    <div class="relative">
+                      <input class="w-full bg-primary/[0.03] px-4 py-3 rounded-DEFAULT font-body-md text-body-md text-on-surface outline-none focus:bg-primary/[0.035] focus:ring-1 focus:ring-secondary transition-all" id="visitDate" type="date" required/>
+                      <span class="material-symbols-outlined absolute right-3 top-3 text-outline text-[20px] pointer-events-none">calendar_today</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-2">Время</label>
+                    <div class="relative">
+                      <select class="w-full bg-primary/[0.03] px-4 py-3 rounded-DEFAULT font-body-md text-body-md text-on-surface outline-none focus:bg-primary/[0.035] focus:ring-1 focus:ring-secondary transition-all appearance-none cursor-pointer" id="visitTime" required>
+                        <option>10:00 — Утренний фильтр</option>
+                        <option>12:30 — Обед и выпечка</option>
+                        <option selected>15:00 — Каппинг и встреча</option>
+                        <option>18:30 — Вечерний спешелти</option>
+                        <option>20:00 — Уютный вечер</option>
+                      </select>
+                      <span class="material-symbols-outlined absolute right-3 top-3 text-outline text-[20px] pointer-events-none">expand_more</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-4">
+                  <div>
+                    <label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-2">Ваше имя</label>
+                    <input class="w-full bg-primary/[0.03] px-4 py-3 rounded-DEFAULT font-body-md text-body-md text-on-surface placeholder:text-outline/60 outline-none focus:bg-primary/[0.035] focus:ring-1 focus:ring-secondary transition-all" placeholder="Александр" required type="text" id="guestName"/>
+                  </div>
+                  <div>
+                    <label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-2">Номер телефона</label>
+                    <input class="w-full bg-primary/[0.03] px-4 py-3 rounded-DEFAULT font-body-md text-body-md text-on-surface placeholder:text-outline/60 outline-none focus:bg-primary/[0.035] focus:ring-1 focus:ring-secondary transition-all" placeholder="+7 (999) 000-00-00" required type="tel" id="guestPhone"/>
+                  </div>
+                </div>
+
+                <!-- Special Requests -->
+                <div>
+                  <label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-2">Пожелания (стол у окна, розетка)</label>
+                  <input class="w-full bg-primary/[0.03] px-4 py-3 rounded-DEFAULT font-body-md text-body-md text-on-surface placeholder:text-outline/60 outline-none focus:bg-primary/[0.035] focus:ring-1 focus:ring-secondary transition-all" placeholder="Например: нужен тихий стол у окна с розеткой" type="text" id="specialRequests"/>
+                </div>
+
+                <div class="booking-order" id="booking-order" aria-live="polite"></div>
+
+                <!-- Submit -->
+                <button class="w-full mt-2 bg-secondary text-on-secondary py-4 rounded-DEFAULT font-label-md text-label-md uppercase tracking-wider hover:brightness-110 transition-all duration-300 shadow-md flex items-center justify-center gap-2 btn-primary" id="bookingSubmitBtn" type="submit">
+                  <span>Подготовить заявку</span>
+                  <span class="material-symbols-outlined text-[18px]">mail</span>
+                </button>
+
+                <div class="booking-request" id="bookingSuccessMsg" hidden>
+                  <p>Заявка подготовлена, но ещё не отправлена. Отправьте письмо и дождитесь подтверждения кофейни.</p>
+                  <textarea id="bookingRequestText" rows="8" readonly aria-label="Текст заявки"></textarea>
+                  <a id="bookingEmailLink" class="booking-email" href="#">Открыть письмо</a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="w-full bg-background text-on-surface-variant reveal">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 pt-16 pb-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-primary/10">
+      <div class="lg:col-span-4 flex flex-col items-start">
+        <span class="font-headline-md text-headline-md tracking-[0.16em] uppercase text-primary">KULTURA</span>
+        <span class="font-label-sm text-label-sm uppercase tracking-[0.12em] text-outline mt-1 mb-5">specialty coffee & roastery</span>
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-6">Лаборатория чистого вкуса, сезонные лоты прямого импорта и медленная выпечка на закваске в сердце города.</p>
+        <div class="flex items-center gap-3">
+          <a class="w-10 h-10 rounded-DEFAULT bg-primary/[0.07] text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all social-icon cursor-pointer" onclick="openLink('telegram')">
+            <span class="material-symbols-outlined text-[18px]">send</span>
+          </a>
+          <a class="w-10 h-10 rounded-DEFAULT bg-primary/[0.07] text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all social-icon cursor-pointer" onclick="openLink('instagram')">
+            <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+          </a>
+          <a class="w-10 h-10 rounded-DEFAULT bg-primary/[0.07] text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all social-icon cursor-pointer" onclick="openLink('vk')">
+            <span class="material-symbols-outlined text-[18px]">share</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2 flex flex-col gap-2">
+        <span class="font-label-md text-label-md uppercase tracking-wider text-primary mb-2">Локация</span>
+        <p class="font-body-sm text-body-sm text-on-surface">Большая Никитская, 24/1</p>
+        <p class="font-body-sm text-body-sm text-outline">Москва, 125009</p>
+        <a class="font-label-sm text-label-sm text-secondary hover:underline mt-2 uppercase tracking-wide cursor-pointer" onclick="openMap()">Открыть на карте</a>
+      </div>
+
+      <div class="lg:col-span-2 flex flex-col gap-2">
+        <span class="font-label-md text-label-md uppercase tracking-wider text-primary mb-2">Часы работы</span>
+        <div class="font-body-sm text-body-sm">
+          <span class="text-on-surface block">Пн — Пт</span>
+          <span class="text-outline block">07:30 — 22:00</span>
+        </div>
+        <div class="font-body-sm text-body-sm mt-1">
+          <span class="text-on-surface block">Сб — Вс</span>
+          <span class="text-outline block">08:30 — 23:00</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 flex flex-col">
+        <span class="font-label-md text-label-md uppercase tracking-wider text-primary mb-2">Клуб привилегий & Новости</span>
+        <p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Получайте доступ к закрытым каппингам, свежим дропам микролотов и персональным приглашениям.</p>
+        <form class="flex flex-col sm:flex-row gap-2 w-full" onsubmit="event.preventDefault(); subscribeNewsletter();">
+          <input class="flex-1 bg-primary/[0.035] text-on-surface font-body-sm text-body-sm px-4 py-3 rounded-DEFAULT outline-none placeholder:text-outline/70 focus:ring-1 focus:ring-secondary transition-all" placeholder="@username в Telegram" type="text" id="newsletterTelegram" aria-label="Имя пользователя в Telegram" autocomplete="off" pattern="@?[A-Za-z0-9_]{5,32}" title="От 5 до 32 латинских букв, цифр или символов подчёркивания" required/>
+          <button class="bg-secondary text-on-secondary font-label-md text-label-md uppercase tracking-wider px-5 py-3 rounded-DEFAULT hover:brightness-110 transition-colors whitespace-nowrap btn-primary" type="submit">Войти в клуб</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body-sm text-body-sm text-outline">
+      <div>© 2025 KULTURA Specialty Coffee. Все права защищены.</div>
+      <div class="flex items-center gap-6">
+        <a class="hover:text-primary transition-colors cursor-pointer" onclick="showInfo('privacy')">Политика конфиденциальности</a>
+        <a class="hover:text-primary transition-colors cursor-pointer" onclick="showInfo('terms')">Публичная оферта</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+  // ============ UTILITY FUNCTIONS ============
+  
+  function smoothScroll(elementId) {
+    const element = document.getElementById(elementId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  // ============ BOOKING FUNCTIONS ============
+  
+  function selectGuests(count, event) {
+    event.preventDefault();
+    document.querySelectorAll('.guest-btn').forEach(btn => {
+      btn.classList.remove('bg-primary', 'text-on-primary');
+      btn.classList.add('bg-primary/[0.05]', 'text-on-surface');
+    });
+    event.target.classList.remove('bg-primary/[0.05]', 'text-on-surface');
+    event.target.classList.add('bg-primary', 'text-on-primary');
+    document.getElementById('bookingForm').dataset.guests = event.currentTarget.textContent.trim();
+  }
+
+  function submitBooking() {
+    const form = document.getElementById('bookingForm');
+    const request = [
+      'Заявка на бронирование столика',
+      `Имя: ${document.getElementById('guestName').value.trim()}`,
+      `Телефон: ${document.getElementById('guestPhone').value.trim()}`,
+      `Дата: ${document.getElementById('visitDate').value}`,
+      `Время: ${document.getElementById('visitTime').value}`,
+      `Количество гостей: ${form.dataset.guests || '2'}`,
+      `Пожелания: ${document.getElementById('specialRequests').value.trim() || 'нет'}`,
+      '',
+      window.getBookingOrder()
+    ].join('\n');
+    document.getElementById('bookingRequestText').value = request;
+    document.getElementById('bookingEmailLink').href = `mailto:info@kulturacoffee.ru?subject=${encodeURIComponent('Заявка на бронирование столика')}&body=${encodeURIComponent(request)}`;
+    document.getElementById('bookingSuccessMsg').hidden = false;
+  }
+
+  // ============ MENU FUNCTIONS ============
+  
+  function filterMenu(category, btn) {
+    document.querySelectorAll('.menu-filter').forEach(el => {
+      const active = el === btn;
+      el.classList.toggle('is-active', active);
+      el.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    document.querySelectorAll('#menu-grid .menu-card').forEach(card => {
+      const visible = category === 'all' || card.dataset.category === category;
+      card.classList.toggle('hidden', !visible);
+      if (visible) {
+        card.style.animation = 'none';
+        void card.offsetWidth;
+        card.style.animation = 'slideInUp 0.45s ease-out forwards';
+      }
+    });
+  }
+
+  // ============ NAVIGATION FUNCTIONS ============
+  
+  function showContactInfo() {
+    showNotification('📍 Контакты:\n\n📞 +7 (999) 000-24-12\n📧 info@kulturacoffee.ru\n📍 ул. Большая Покровская, 14\n\n⏰ Режим работы:\nПн-Пт: 07:30-22:00\nСб-Вс: 08:30-23:00', 'info');
+  }
+
+  function callPhone() {
+    window.location.href = 'tel:+79990002412';
+  }
+
+  function showProfile() {
+    showNotification('👤 Профиль\n\nВойдите в свой аккаунт, чтобы видеть историю заказов и получать персональные предложения.', 'info');
+  }
+
+  function openMap() {
+    window.open('https://yandex.ru/maps/213/moscow/?text=ул.+Большая+Покровская,+14', '_blank');
+  }
+
+  function openLink(platform) {
+    const links = {
+      telegram: 'https://t.me/kulturacoffee',
+      instagram: 'https://instagram.com/kulturacoffee',
+      vk: 'https://vk.com/kulturacoffee'
+    };
+    if (links[platform]) {
+      window.open(links[platform], '_blank');
+    }
+  }
+
+  function subscribeNewsletter() {
+    const username = document.getElementById('newsletterTelegram').value.trim().replace(/^@/, '');
+    if (!/^[A-Za-z0-9_]{5,32}$/.test(username)) {
+      showNotification('Укажите имя пользователя Telegram: от 5 до 32 латинских букв, цифр или символов подчёркивания.', 'error');
+      return;
+    }
+    showNotification(`Имя пользователя: @${username}\n\nПодключение к клубу пока недоступно.`, 'info');
+  }
+
+  function showInfo(type) {
+    const info = {
+      privacy: 'Политика конфиденциальности\n\nМы защищаем вашу личную информацию и используем ее только для обработки заказов и рассылки новостей.',
+      terms: 'Публичная оферта\n\nПолные условия использования сайта и заказа доступны на странице условий.'
+    };
+    showNotification(info[type], 'info');
+  }
+
+  // ============ NOTIFICATION SYSTEM ============
+  
+  function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    const bgColor = type === 'error' ? 'bg-error' : type === 'success' ? 'bg-secondary' : 'bg-primary';
+    const icon = type === 'error' ? 'error' : type === 'success' ? 'check_circle' : 'info';
+    
+    notification.className = `fixed top-24 left-1/2 transform -translate-x-1/2 z-50 ${bgColor} text-on-primary px-6 py-4 rounded-lg shadow-2xl font-body-sm text-body-sm flex items-start gap-3 toast-enter`;
+    notification.style.maxWidth = 'calc(100vw - 2rem)';
+    notification.innerHTML = `
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">${icon}</span>
+      <span class="whitespace-pre-line"></span>
+      <button type="button" class="ml-auto shrink-0" aria-label="Закрыть уведомление"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+    `;
+    notification.querySelector('.whitespace-pre-line').textContent = message;
+    
+    document.body.appendChild(notification);
+
+    let closed = false;
+    const closeNotification = () => {
+      if (closed) return;
+      closed = true;
+      clearTimeout(timer);
+      document.removeEventListener('keydown', onKeyDown);
+      notification.classList.remove('toast-enter');
+      notification.classList.add('toast-exit');
+      setTimeout(() => notification.remove(), 400);
+    };
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') closeNotification();
+    };
+    const timer = setTimeout(closeNotification, 4000);
+    notification.querySelector('button').addEventListener('click', closeNotification);
+    document.addEventListener('keydown', onKeyDown);
+  }
+
+  // ============ INITIALIZATION ============
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    // Set today's date as minimum
+    const dateInput = document.getElementById('visitDate');
+    if (dateInput) {
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.setAttribute('min', today);
+      dateInput.value = today;
+    }
+
+    // Add entrance animations
+    const cards = document.querySelectorAll('.menu-card, .method-card');
+    cards.forEach((card, index) => {
+      card.style.opacity = '0';
+      card.style.animation = `slideInUp 0.6s ease-out ${Math.min(index, 8) * 0.07}s forwards`;
+    });
+
+    // ---- Scroll progress bar ----
+    const progressBar = document.getElementById('scroll-progress');
+    function updateProgress() {
+      const scrolled = window.scrollY;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = total > 0 ? (scrolled / total * 100) + '%' : '0%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+
+    // ---- Scroll reveal (IntersectionObserver) ----
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ---- Parallax hero removed (per user request) ----
+
+    // ---- Smooth scroll with fixed-header offset ----
+    window.smoothScroll = function(elementId) {
+      const element = document.getElementById(elementId);
+      if (!element) return;
+      const y = element.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    };
+
+    // ---- 3D tilt on menu cards ----
+    document.querySelectorAll('.menu-card').forEach(card => {
+      card.style.perspective = '800px';
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `translateY(-8px) rotateX(${-y * 10}deg) rotateY(${x * 10}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
+      });
+      card.addEventListener('mouseenter', () => {
+        card.style.transition = 'transform 0.1s linear';
+      });
+    });
+
+    // ---- Smooth card reveal on filter ----
+    // already handled by filterMenu; also wire up menu-card reveals ----
+    const menuRevealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          menuRevealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.menu-card').forEach(el => {
+      el.classList.add('reveal');
+      menuRevealObserver.observe(el);
+    });
+  });
+
+  // Handle scroll animations (legacy stagger-item support)
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.stagger-item').forEach(item => {
+      observer.observe(item);
+    });
+  });
+
+  console.log('✅ Kultura Coffee Site loaded with motion animations');
+</script>
+<script src="cart.js"></script>
+
+</body>
+</html>

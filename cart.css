@@ -1,0 +1,29 @@
+.cart-badge { position: absolute; top: 0; right: 0; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #a6573b; color: white; font: 600 11px/18px Onest, sans-serif; text-align: center; }
+.cart-badge[hidden] { display: none; }
+.quantity-control { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; min-height: 48px; background: #a6573b; color: white; border-radius: 4px; text-align: center; }
+.quantity-control button { display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.quantity-control button:hover { background: rgba(0,0,0,.12); }
+.quantity-control output { font: 600 15px Onest, sans-serif; }
+.cart-dialog { width: min(520px, calc(100% - 32px)); max-height: min(80vh, 700px); padding: 0; border: 0; border-radius: 6px; color: #29231f; background: #fff; font-family: Onest, sans-serif; }
+.cart-dialog::backdrop { background: rgba(25, 20, 17, .55); }
+.cart-header, .cart-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; }
+.cart-header { border-bottom: 1px solid #e8e4e1; }
+.cart-header h2 { font-size: 24px; margin: 0; }
+.cart-close { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; }
+.cart-items { padding: 0 24px; }
+.cart-empty { padding: 24px 0; color: #665d57; }
+.cart-item { display: grid; grid-template-columns: minmax(0, 1fr) 144px; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid #e8e4e1; }
+.cart-item h3 { margin: 0 0 5px; font-size: 16px; overflow-wrap: anywhere; }
+.cart-item p { margin: 0; color: #665d57; font-size: 14px; }
+.cart-footer { font-weight: 600; font-size: 18px; }
+@media (max-width: 400px) { .cart-item { grid-template-columns: 1fr; } .cart-item .quantity-control { width: 144px; } }
+.cart-actions { padding: 0 24px 24px; }
+.booking-email { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 10px 18px; border: 0; border-radius: 4px; background: #a6573b; color: #fff; text-decoration: none; cursor: pointer; }
+.cart-actions .booking-email { width: 100%; }
+.booking-order { padding: 16px 0; border-top: 1px solid #d8d1cc; border-bottom: 1px solid #d8d1cc; }
+.booking-order p { margin: 6px 0; }
+.booking-order button { min-height: 44px; color: #8b452f; text-decoration: underline; cursor: pointer; }
+.booking-request { padding: 16px; background: #fff; }
+.booking-request[hidden] { display: none; }
+.booking-request p { margin: 0 0 12px; }
+.booking-request textarea { width: 100%; padding: 10px; margin-bottom: 12px; border: 1px solid #d8d1cc; resize: vertical; }
